@@ -1,0 +1,232 @@
+.personal {
+  max-width: 800px;
+  display: grid;
+  gap: 14px;
+}
+.personal h3 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.live .personal form {
+  display: block;
+  padding: 14px 0 0;
+  margin: 14px 0 0;
+  border: 0;
+  border-top: 1px solid #78968b55;
+  border-radius: 0;
+  box-shadow: none;
+}
+.personal p {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.personal label {
+  display: block;
+  margin: 10px 0;
+}
+.personal input[type='password'] {
+  max-width: 370px;
+}
+.personal [aria-live]:empty {
+  display: none;
+}
+.live .mobile-pages {
+  display: none;
+}
+@media (max-width: 760px) {
+  .live aside nav {
+    display: none;
+  }
+  .live aside .mobile-pages {
+    display: block;
+    grid-column: 1/-1;
+    grid-row: 2;
+    background: #1f494b;
+    color: #f4fffa;
+    border-color: #376367;
+    margin: 0;
+  }
+  .live header {
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .live header h1 {
+    margin: 4px 0;
+  }
+  .live header a {
+    font-size: 13px;
+  }
+  .live .utilities {
+    justify-self: end;
+  }
+}
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+.live .utilities,
+.range {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.live .utilities button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  color: #b5f5db;
+  background: #21484c;
+}
+.live .utilities button:hover {
+  background: #346264;
+}
+.range {
+  margin-bottom: 22px;
+}
+.range label {
+  min-width: 160px;
+  flex: 1;
+}
+.live a,
+.signin .help {
+  color: #087568;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.signin .help {
+  background: none;
+  padding: 0;
+  text-align: left;
+  font-size: 13px;
+}
+.signin select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #cad6d3;
+  margin-top: 8px;
+}
+.live main {
+  min-height: 100vh;
+}
+.live .preview {
+  max-height: 480px;
+}
+.live .trend {
+  margin-top: 16px;
+}
+.live .records tbody tr:hover {
+  background: #1288770d;
+}
+.live .records th {
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+.live input::placeholder {
+  color: #6d7e80;
+}
+.live .records td button {
+  font-size: 13px;
+}
+.live aside nav button[aria-current='true'] {
+  box-shadow: inset 3px 0 #73e1bd;
+}
+.live button:focus-visible,
+.signin button:focus-visible {
+  outline: 3px solid #cf9c39;
+  outline-offset: 2px;
+}
+.live article > section {
+  margin: 18px 0;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+}
+.live .records td {
+  max-width: 440px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 90px;
+}
+.live .records td:first-child {
+  min-width: 142px;
+}
+.live .records th {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .live aside {
+    grid-template-columns: 1fr auto auto;
+    gap: 6px;
+  }
+  .live aside > span {
+    display: none;
+  }
+  .live .utilities {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .live .utilities button,
+  .live aside > button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .live aside nav {
+    scrollbar-width: thin;
+  }
+  .live .brand {
+    padding-left: 0 !important;
+  }
+  .live article {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .range label {
+    min-width: 118px;
+  }
+}
+@media screen {
+  [data-theme='dark'] .live {
+    color-scheme: dark;
+    background: #0a1e22;
+    color: #e6f3ef;
+  }
+  [data-theme='dark']
+    .live
+    :is(article, .records, form, input, select, .ring b) {
+    background: #142f34;
+    color: #d6e5e4;
+    border-color: #305054;
+  }
+  [data-theme='dark'] .live :is(h2, h3, article b, .records td) {
+    color: #edf7f2;
+  }
+  [data-theme='dark'] .live :is(.records th, .records td) {
+    border-color: #305054;
+  }
+  [data-theme='dark'] .live :is(.records th, label, small) {
+    color: #abc9c6;
+  }
+  [data-theme='dark'] .live :is(.low, .records td.low) {
+    color: #ffb677;
+  }
+  [data-theme='dark'] .live .quiet {
+    background: #21474a;
+    color: #b5f5db;
+  }
+  [data-theme='dark'] .live a,
+  [data-theme='dark'] .live section svg {
+    color: #8be7c6;
+  }
+  [data-theme='dark'] .live input::placeholder {
+    color: #a0bcb8;
+  }
+  [data-theme='dark'] .live .bar div {
+    background: #305054;
+  }
+  [data-theme='dark'] .live .recharts-text {
+    fill: #c5ded9;
+  }
+}

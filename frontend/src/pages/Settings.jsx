@@ -3,9 +3,9 @@ import DashboardLayout from '../components/layout/DashboardLayout';
 import '../professional.css';
 
 export default function Settings() {
-  const [company, setCompany] = useState('Dhanush Enterprises');
-  const [email, setEmail] = useState('admin@dhanushenterprises.com');
-  const [phone, setPhone] = useState('+91 9391930238');
+  const [company, setCompany] = useState('Sample Store');
+  const [email, setEmail] = useState('store@example.test');
+  const [phone, setPhone] = useState('+91 XXXXXXXXXX');
   const [address, setAddress] = useState('Hyderabad, Telangana');
   const [currency, setCurrency] = useState('INR');
   const [theme, setTheme] = useState('dark');

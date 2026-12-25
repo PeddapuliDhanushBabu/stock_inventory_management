@@ -5,11 +5,20 @@ import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "products")
-public class Product {
+@Table(name = "products", uniqueConstraints=@UniqueConstraint(name="uq_workspace_sku",columnNames={"workspace_id","sku"}))
+public class Product extends com.inventory.security.Owned {
   @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
+  @DecimalMin("0.0") @Digits(integer=12,fraction=2) private BigDecimal unitCost;
+  private java.time.LocalDate expiryDate;
+  public BigDecimal getUnitCost(){return unitCost;}
+  public void setUnitCost(BigDecimal cost){unitCost=cost;}
+  public java.time.LocalDate getExpiryDate(){return expiryDate;}
+  public void setExpiryDate(java.time.LocalDate date){expiryDate=date;}
   @NotBlank private String name;
-  @Column(unique = true) @NotBlank private String sku;
+  private String sku;
+  @PrePersist void generateSku() {
+    if (sku==null || sku.isBlank()) sku="SKU-"+java.util.UUID.randomUUID().toString().substring(0,12).toUpperCase();
+  }
   private String category;
   @NotNull @DecimalMin("0.0") private BigDecimal price;
   @NotNull @Min(0) private Integer quantity = 0;

@@ -9,8 +9,10 @@ import java.math.BigDecimal;
 import java.util.List;
 
 @Configuration
+@org.springframework.context.annotation.Profile("demo")
 public class SampleDataInitializer {
   @Bean
+  @org.springframework.core.annotation.Order(1)
   CommandLineRunner loadSampleProducts(ProductRepository repository) {
     return args -> {
       if (repository.count() > 0) return;
