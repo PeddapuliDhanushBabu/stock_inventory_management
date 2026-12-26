@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 @Component
+@org.springframework.context.annotation.Profile("!cloud")
 public class V2__Private_inventories extends BaseJavaMigration {
   @Value("${REPORT_ADMIN:}") String previousOwner;
 

@@ -71,6 +71,7 @@ class AssistantController {
       return new Match(label,"MiniLM · on device");
     }
   }
+  @org.springframework.beans.factory.annotation.Value("${app.embeddings:true}") private boolean embeddings=true;
   private volatile Index index;
   private synchronized Index getIndex(){
     if(index==null)index=new Index();
@@ -78,6 +79,7 @@ class AssistantController {
   }
   @PostMapping("/api/assistant")
   Match classify(@Valid @RequestBody Question question){
+    if(!embeddings)return new Match(null,"Inventory calculations");
     try{return getIndex().classify(question.text());}
     catch(RuntimeException|LinkageError error){
       org.slf4j.LoggerFactory.getLogger(getClass()).warn("MiniLM unavailable: {}",error.getClass().getSimpleName());

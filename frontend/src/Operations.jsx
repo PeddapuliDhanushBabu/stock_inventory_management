@@ -353,7 +353,7 @@ function Chat({ data, api, token }) {
         plan(q, live, previous, result.intent)
       let message = direct,
         engine = tool || 'Calculated from your records'
-      if (token && context) {
+      if (token && context && !import.meta.env.VITE_CLOUD) {
         const history = thread
           .slice(0, 4)
           .reverse()
@@ -393,6 +393,7 @@ function Chat({ data, api, token }) {
     <>
       <article>
         <h3>Inventory assistant</h3>
+        {import.meta.env.VITE_CLOUD && <p>Calculated answers only. Try the questions below. Free-form AI runs in the desktop version.</p>}
         {thread.length > 0 && (
           <button
             type="button"

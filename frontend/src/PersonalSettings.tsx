@@ -72,6 +72,7 @@ export function PersonalSettings({ api, token, initial }: Props) {
   }
   return (
     <div className="personal">
+      {import.meta.env.VITE_CLOUD ? <article><h3>My account</h3><p>{account.email}</p><p>Use Reports to download your workbook. Automatic email and password recovery are unavailable on this free server.</p></article> : <>
       <article>
         <h3>
           <FiMail /> My email
@@ -221,6 +222,7 @@ export function PersonalSettings({ api, token, initial }: Props) {
           Email me a preview
         </button>
       </article>
+      </>}
       <article>
         <h3>Account sessions</h3>
         <p>

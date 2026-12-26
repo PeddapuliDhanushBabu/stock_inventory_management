@@ -123,7 +123,7 @@ export default function App() {
         fields,
       )
       sessionStorage.setItem('stoq', JSON.stringify(data))
-      if (register && !data.user.verified) setPage('Settings')
+      if (register && !data.user.verified && !import.meta.env.VITE_CLOUD) setPage('Settings')
       sentCode(false)
       setSession(data)
     } catch (err) {
@@ -226,7 +226,8 @@ export default function App() {
                 ? 'Create account'
                 : 'Sign in'}
           </button>
-          {!register && (
+          {import.meta.env.VITE_CLOUD && <small>Public beta · Use sample inventory. Email recovery is unavailable. Save your password securely.</small>}
+          {!register && !import.meta.env.VITE_CLOUD && (
             <button
               className="help"
               type="button"

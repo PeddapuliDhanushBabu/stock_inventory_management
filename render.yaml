@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: stoq-inventory
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.cloud
+    healthCheckPath: /api/health
+    autoDeployTrigger: off
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: STOQ_JDBC_URL
+        sync: false
+      - key: STOQ_DB_USER
+        sync: false
+      - key: STOQ_DB_PASSWORD
+        sync: false

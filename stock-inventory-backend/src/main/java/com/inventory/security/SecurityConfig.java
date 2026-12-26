@@ -43,7 +43,7 @@ public class SecurityConfig {
       .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
       .authorizeHttpRequests(auth -> auth
         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-        .requestMatchers("/", "/api/health", "/api/auth/**","/live","/swagger-ui/**","/swagger-ui.html","/v3/api-docs/**").permitAll()
+        .requestMatchers("/", "/index.html","/assets/**","/sw.js","/stoq.webmanifest","/stoq-192.png","/stoq-512.png", "/api/health", "/api/auth/**","/live","/swagger-ui/**","/swagger-ui.html","/v3/api-docs/**").permitAll()
         .requestMatchers("/api/**").authenticated()
         .anyRequest().denyAll())
       .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(token -> {

@@ -1,0 +1,15 @@
+**
+!frontend/
+!frontend/index.html
+!frontend/package*.json
+!frontend/vite.config.js
+!frontend/tsconfig.json
+!frontend/public/
+!frontend/public/**
+!frontend/src/
+!frontend/src/**
+!stock-inventory-backend/
+!stock-inventory-backend/pom.xml
+!stock-inventory-backend/src/
+!stock-inventory-backend/src/main/
+!stock-inventory-backend/src/main/**
